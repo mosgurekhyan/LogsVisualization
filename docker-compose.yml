@@ -1,0 +1,40 @@
+services:
+  client:
+    build: ./client
+    ports:
+      - "80:80"
+    depends_on:
+      - server
+    networks:
+      - app-net
+    labels:
+      logging: "true"
+      logging.service: "frontend"
+
+  server:
+    build: ./server
+    ports:
+      - "3001:3001"
+    networks:
+      - app-net
+    labels:
+      logging: "true"
+      logging.service: "backend"
+
+  alloy:
+    image: grafana/alloy:latest
+    command: run --server.http.listen-addr=0.0.0.0:12345 /etc/alloy/config.alloy
+    volumes:
+      - ./monitoring/alloy-config.alloy:/etc/alloy/config.alloy:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+    networks:
+      - app-net
+    depends_on:
+      - client
+      - server
+
+networks:
+  app-net:
+    driver: bridge
