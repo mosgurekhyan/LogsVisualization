@@ -26,7 +26,7 @@ loki.source.docker "containers" {
 
 loki.write "loki" {
   endpoint {
-    url = "http://<MONITORING_SERVER_IP>:3100/loki/api/v1/push"
+    url = "http://35.158.59.70:3100/loki/api/v1/push"
   }
 }
 
@@ -43,6 +43,6 @@ prometheus.scrape "host" {
 
 prometheus.remote_write "prometheus" {
   endpoint {
-    url = "http://<MONITORING_SERVER_IP>:9090/api/v1/write"
+    url = "http://35.158.59.70:9090/api/v1/write"
   }
 }
