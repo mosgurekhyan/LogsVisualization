@@ -7,4 +7,10 @@ export class AppController {
     console.log('GET /hello called');
     return 'Hello from NestJS';
   }
+
+  @Get('error')
+  getError(): string {
+    console.error('ERROR: test error log');
+    return 'error logged';
+  }
 }
